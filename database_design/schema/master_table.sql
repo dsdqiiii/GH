@@ -67,13 +67,3 @@ CREATE TABLE IF NOT EXISTS master_addons (
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
 );
-
-CREATE TABLE IF NOT EXISTS master_charges (
-    id smallint generated always as identity primary key,
-    name varchar(100) not null,
-    type text not null check (type in ('percentage', 'flat')),
-    value numeric(12,2) not null check (value >= 0),
-    is_active boolean not null default true,
-    created_at timestamptz not null default now(),
-    updated_at timestamptz not null default now()
-);

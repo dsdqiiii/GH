@@ -115,3 +115,48 @@ export async function logoutAction() {
   await supabase.auth.signOut();
   redirect("/admin");
 }
+
+export async function setPasswordAction(
+  _prevState: unknown,
+  formData: FormData
+) {
+  const password =
+    formData.get("password")?.toString();
+
+  const username =
+    formData.get("username")?.toString();
+
+  if (!password) {
+    return {
+      message: "Password wajib diisi",
+    };
+  }
+
+  const supabase = await createSupabaseServer();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return {
+      message: "Unauthorized",
+    };
+  }
+
+  const { error } =
+    await supabase.auth.updateUser({
+      password,
+      data: {
+        username,
+      },
+    });
+
+  if (error) {
+    return {
+      message: error.message,
+    };
+  }
+
+  redirect("/dashboard");
+}

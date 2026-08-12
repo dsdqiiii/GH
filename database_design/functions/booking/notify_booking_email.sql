@@ -8,7 +8,9 @@ select vault.create_secret('YOUR_SERVICE_ROLE_KEY', 'service_role_key');
 
 
 -- ============================================================================
--- Trigger function: fires after insert on orders, only when guest_email exists
+-- Trigger function: fires after update on payments,
+-- when status changes from PENDING/SUBMITTED -> VERIFIED.
+-- Joins to orders to get booking_code, guest_email, guest_name.
 -- ============================================================================
 create or replace function public.notify_booking_email()
 returns trigger
@@ -19,8 +21,14 @@ as $$
 declare
   v_url text;
   v_service_key text;
+  v_order record;
 begin
-  if new.guest_email is null or trim(new.guest_email) = '' then
+  select id, booking_code, guest_email, guest_name
+  into v_order
+  from public.orders
+  where id = new.order_id;
+
+  if v_order.guest_email is null or trim(v_order.guest_email) = '' then
     return new;
   end if;
 
@@ -41,10 +49,10 @@ begin
       'Authorization', 'Bearer ' || v_service_key
     ),
     body := jsonb_build_object(
-      'order_id', new.id,
-      'booking_code', new.booking_code,
-      'guest_email', new.guest_email,
-      'guest_name', new.guest_name
+      'order_id', v_order.id,
+      'booking_code', v_order.booking_code,
+      'guest_email', v_order.guest_email,
+      'guest_name', v_order.guest_name
     )
   );
 
@@ -52,9 +60,10 @@ begin
 end;
 $$;
 
-drop trigger if exists trg_notify_booking_email on orders;
+drop trigger if exists trg_notify_booking_email  on payments;
 
-create trigger trg_notify_booking_email
-after insert on orders
+create trigger trg_notify_booking_email 
+after update on payments
 for each row
+when (old.status in ('PENDING', 'SUBMITTED') and new.status = 'VERIFIED')
 execute function public.notify_booking_email();
