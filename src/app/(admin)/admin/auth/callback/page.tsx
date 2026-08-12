@@ -21,7 +21,7 @@ export default function AuthCallbackPage() {
           access_token: session.access_token,
           refresh_token: session.refresh_token,
         });
-        router.replace("/auth/set-password");
+        router.replace("/auth/setup-password");
       }
     });
 
