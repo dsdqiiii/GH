@@ -13,6 +13,6 @@ if (!url || !key) {
 export const supabaseBrowser = createClient<Database>(url, key, {
   auth: {
     detectSessionInUrl: false,
-    flowType: "implicit",
+    flowType: "pkce",
   },
 });
