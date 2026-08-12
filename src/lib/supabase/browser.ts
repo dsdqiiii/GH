@@ -1,5 +1,3 @@
-// packages/supabase/src/browser.ts
-
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../types/supabase";
 
@@ -12,7 +10,7 @@ if (!url || !key) {
 
 export const supabaseBrowser = createClient<Database>(url, key, {
   auth: {
-    detectSessionInUrl: false,
-    flowType: "pkce",
+    detectSessionInUrl: true,
+    flowType: "implicit",
   },
 });

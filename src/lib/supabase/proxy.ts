@@ -47,7 +47,7 @@ export async function updateSession(request: NextRequest) {
 
   const isProtectedAdmin =
   pathname.startsWith("/admin/") &&
-  pathname !== "/admin"
+  pathname !== "/admin" &&
   !pathname.startsWith("/admin/auth/");
 
   if (!user && isProtectedAdmin) {
