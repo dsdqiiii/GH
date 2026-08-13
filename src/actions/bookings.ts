@@ -77,7 +77,6 @@ export async function createBooking(
   const result = data?.[0];
   return result as {
     order_id: string;
-    booking_code: string;
     total_amount: number;
   };
 }

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/core/button";
 import { FileUpload } from "@/components/booking/FileUpload";
+import { BookingSuccessSummary } from "@/components/booking/BookingSuccessSummary";
 import type { BookingFormProps } from "@/lib/types/booking.types";
 import { formatDateDisplay } from "@/utils/formatter.utils";
 import { useBookingForm } from "@/hooks/useBookingForm";
@@ -26,6 +27,7 @@ export default function BookingForm({
     proofFile,
     fileError,
     submitError,
+    isSuccess,
     nights,
     durationHours,
     roomSubtotal,
@@ -44,6 +46,23 @@ export default function BookingForm({
     bookingType,
     addons,
   });
+
+  if (isSuccess) {
+    return (
+      <BookingSuccessSummary
+        unitName={unitName}
+        checkIn={checkIn}
+        nights={nights}
+        durationHours={durationHours}
+        bookingType={bookingType}
+        form={form}
+        addons={addons}
+        roomSubtotal={roomSubtotal}
+        addonSubtotal={addonSubtotal}
+        total={total}
+      />
+    );
+  }
 
   function handleScrollToSidebarPicker() {
     window.scrollTo({ top: 0, behavior: "smooth" });
