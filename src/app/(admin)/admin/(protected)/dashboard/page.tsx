@@ -18,17 +18,22 @@ export default async function AdminDashboardPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard label="Booking Hari Ini" value={summary.bookingHariIni} />
         <SummaryCard
-          label="Menunggu Pembayaran"
+          label="Pembayaran Perlu Verifikasi"
           value={summary.pendingOrders}
           hint="Order dengan status PENDING_PAYMENT"
         />
         <SummaryCard
-          label="Pembayaran Perlu Verifikasi"
-          value={summary.pendingPayments}
-          hint="Bukti transfer menunggu diverifikasi"
+          label="Booking Terkonfirmasi"
+          value={summary.confirmedBookings}
+          hint="Sudah dikonfirmasi, belum check-in"
+        />
+        <SummaryCard
+          label="Sedang Menginap"
+          value={summary.checkedInNow}
+          hint="Sudah check-in, belum check-out"
         />
       </div>
 

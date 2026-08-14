@@ -297,7 +297,7 @@ begin
     user_id
   ) values (
     v_booking_code,
-    now() + interval '1 hour', -- payment expiry window
+    v_check_out, -- payment expiry window
     p_guest_email,
     p_guest_name,
     p_guest_phone,
