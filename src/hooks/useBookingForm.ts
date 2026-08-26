@@ -46,6 +46,7 @@ export function useBookingForm({
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   function updateField<K extends keyof FormState>(
     key: K,
@@ -76,7 +77,7 @@ export function useBookingForm({
   const addonSubtotal = calculateAddonSubtotal(form, addons, nights);
   const total = roomSubtotal + addonSubtotal;
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
     setSubmitError(null);
 
@@ -107,19 +108,20 @@ export function useBookingForm({
       });
 
       setSubmitStage("booking");
-      const result = await createBooking(payload, undefined);
+      // booking_code final baru dikirim setelah admin verifikasi pembayaran,
+      // jadi hasil createBooking tidak perlu ditampung di sini.
+      await createBooking(payload, undefined);
 
-      if (!result) {
-        setSubmitError("Gagal membuat booking. Silakan coba lagi.");
-        return;
-      }
-
-      // TODO: redirect ke halaman detail booking (result.data.bookingCode)
+      setIsSuccess(true);
     } catch (err) {
       if (err instanceof PaymentProofUploadError) {
         setFileError(err.message);
       } else {
-        setSubmitError("Terjadi kesalahan. Silakan coba lagi.");
+        setSubmitError(
+          err instanceof Error
+            ? err.message
+            : "Terjadi kesalahan. Silakan coba lagi."
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -135,6 +137,7 @@ export function useBookingForm({
     proofFile,
     fileError,
     submitError,
+    isSuccess,
     nights,
     durationHours,
     roomSubtotal,

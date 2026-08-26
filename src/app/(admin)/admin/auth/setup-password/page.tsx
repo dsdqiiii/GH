@@ -10,16 +10,9 @@ export default function SetPasswordPage() {
         
         {/* Header Area (Logo & Nama Aplikasi) */}
         <div className="flex flex-col items-center gap-3 text-center">
-          <Image
-            src="/logo_lpi.jpg"
-            alt="Logo LPI"
-            width={100}
-            height={100}
-            priority
-            className="rounded-full shadow-sm"
-          />
+         
           <h1 className="text-2xl font-bold text-gray-900 tracking-wide">
-            {"BAITUN NA'IM"}
+            {"GUESTHOUSE ADMIN"}
           </h1>
         </div>
 
